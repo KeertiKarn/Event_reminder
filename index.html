@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Event Reminders</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div>
+        <h1>📅 My Events</h1>
+        <p class="subtitle" id="todayLabel"></p>
+      </div>
+      <button id="notifyBtn" class="btn btn-ghost" type="button">🔔 Enable notifications</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Summary">
+      <div class="stat"><span id="statUpcoming">0</span><small>Upcoming</small></div>
+      <div class="stat"><span id="statToday">0</span><small>Today</small></div>
+      <div class="stat stat-warn"><span id="statOverdue">0</span><small>Overdue</small></div>
+      <div class="stat stat-ok"><span id="statDone">0</span><small>Done</small></div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add an event</h2>
+      <form id="eventForm" autocomplete="off">
+        <input type="hidden" id="eventId" />
+        <div class="grid">
+          <label class="field span-2">
+            <span>Event title *</span>
+            <input type="text" id="title" placeholder="e.g. Team meeting, Birthday party" required maxlength="100" />
+          </label>
+
+          <label class="field">
+            <span>Date *</span>
+            <input type="date" id="date" required />
+          </label>
+
+          <label class="field">
+            <span>Time</span>
+            <input type="time" id="time" />
+          </label>
+
+          <label class="field">
+            <span>Category</span>
+            <select id="category">
+              <option value="Work">💼 Work</option>
+              <option value="Personal">🏠 Personal</option>
+              <option value="Family">👨‍👩‍👧 Family</option>
+              <option value="Health">🩺 Health</option>
+              <option value="Study">📚 Study</option>
+              <option value="Other">⭐ Other</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Remind me</span>
+            <select id="remind">
+              <option value="0">At event time</option>
+              <option value="10">10 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="1440">1 day before</option>
+              <option value="-1">No reminder</option>
+            </select>
+          </label>
+
+          <label class="field span-2">
+            <span>Location / notes</span>
+            <textarea id="notes" rows="2" placeholder="Optional details" maxlength="300"></textarea>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="saveBtn">Add event</button>
+          <button type="button" class="btn btn-ghost hidden" id="cancelEdit">Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-filter="upcoming" type="button">Upcoming</button>
+          <button class="tab" data-filter="today" type="button">Today</button>
+          <button class="tab" data-filter="overdue" type="button">Overdue</button>
+          <button class="tab" data-filter="done" type="button">Done</button>
+          <button class="tab" data-filter="all" type="button">All</button>
+        </div>
+        <input type="search" id="search" placeholder="Search events..." />
+      </div>
+
+      <ul id="eventList" class="event-list"></ul>
+      <p id="emptyState" class="empty hidden">No events here yet. Add one above! 🎉</p>
+
+      <div class="list-footer">
+        <button class="btn btn-ghost btn-small" id="clearDone" type="button">Clear completed</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
